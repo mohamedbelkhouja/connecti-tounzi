@@ -1,0 +1,39 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wait</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a81368914c.js"></script>
+    <!-- mycss -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            <strong>Message:</strong> {{ message }}
+
+        </div>
+    {% endfor %}
+
+    <div class="logo">
+        <img src="{% static 'img/connecty_logo.svg' %}" alt="">
+    </div>
+    <img src="{% static 'img/wavee.svg' %}" class="wave" alt="">
+    <div class="container">
+        <div class="img">
+            <img src="{% static 'img/New message-pana.svg' %}" alt="">
+        </div>
+        <!-- Login Content -->
+        <center>
+            <h2 class="title" style="margin-right: 3.5rem">Your Account has been successfully created. <br> Please check your email to verify your account.</h2>
+        </center>
+    </div>
+ </body>
+</html>
+
+

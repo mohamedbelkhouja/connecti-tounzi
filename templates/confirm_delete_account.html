@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <div class="feeds">
+        <div class="feed" >
+            <h1 style="color: var(--color-primary);">Confirm Account Deletion</h1>
+            <div >
+                <p class="confirmation-message" style="justify-content: center">Are you sure you want to delete your account ?</p>
+
+                    <p class="confirmation-message" style="margin-left: 13rem; justify-content: center" >This action cannot be undone.</p>
+                <br>
+                <br>
+                            <form id="delete-account-form" action="{% url 'delete_account' %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="confirm_delete" value="yes">
+                                <button type="submit" value="Delete Account" class="btn btn-primary delete">Delete Account</button>
+                            </form>
+                            <form action="{% url 'profile' request.user.username %}" method="get">
+                                <button type="submit" value="Cancel" class="btn btn-blue cancel" >Cancel</button>
+                            </form>
+                <img src="{% static 'img/delete_account.svg' %}" style="width: 70%; margin-left: 6rem;">
+            </div>
+        </div>
+    </div>
+<style>
+    .confirmation-message {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-text); /* Adjust color as needed */
+    margin-top: 30px; /* Adjust margin top as needed */
+    margin-bottom: 20px;
+    margin-left: 9rem;
+}
+    .cancel{
+        margin-left: 37rem;
+        margin-top: auto;
+    }
+    .delete{
+        margin-left: 3rem;
+    }
+    @media (max-width:1024px){
+        .cancel{
+            margin-left: 22rem;
+        }
+        .delete{
+            margin-left: 1rem;
+        }
+    }
+    @media (max-width:768px){
+        .cancel{
+            margin-left: 16rem;
+        }
+        .delete{
+            margin-left: .25rem;
+        }
+    }
+
+</style>
+<script>
+    document.getElementById('delete-account-form').onsubmit = function(event) {
+        var confirmDelete = confirm("Are you sure you want to delete your account? This action cannot be undone.");
+        if (!confirmDelete) {
+            event.preventDefault(); // Prevent form submission if the user clicks "Cancel"
+        }
+    };
+</script>
+{% endblock %}
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

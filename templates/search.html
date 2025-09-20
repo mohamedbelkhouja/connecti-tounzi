@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div id="wrapper">
+    <div class="container">
+        <form action="" method="POST" enctype="multipart/form-data">
+            <div class="logo">
+                <h3 style="padding-top: 5px; font-size: 20px;">Search Results</h3>
+            </div>
+
+            {% for user in users %}
+                <div class="side-menu__user-profile" style="text-align: start; border: solid rgba(192, 192, 192, 0.514) 1px; padding: 10px; border-radius: 25px;">
+                    <a href="{% url 'profile' user.username %}" class="side-menu__user-avatar">
+                        {% if user.profile.image.url %}
+                            <img src="{{ user.profile.image.url }}" alt="User Picture">
+                        {% else %}
+                            <img src="{{ user.profile.photo_profil.url }}" alt="User Picture" style="width: 40px;">
+                        {% endif %}
+                    </a>
+                    <div class="side-menu__user-info">
+                        {% if user.profile.first_name %}
+                            <a href="{% url 'profile' user.username %}" style="font-size: 15px; color: black; text-align: center;">{{ user.profile.first_name|title }} {{ user.profile.last_name|title }}</a>
+                        {% endif %}
+                        <br>
+                        <span style="font-size: 14px;">@{{ user.username }}</span>
+                        <br>
+                        <a href="{% url 'profile' user.username %}" style="color: var(--color-primary);" class="side-menu__user-button">View Profile</a><br>
+                        <a href="{% url 'directs' user.username %}" style="color: var(--color-primary);" class="side-menu__user-button">Send Message</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

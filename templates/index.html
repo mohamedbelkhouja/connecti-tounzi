@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div id="feeds">
+    {% include 'post_list_partial.html' %}
+
+
+</div>
+
+
+<!------------start right bar------------>
+    <div class="right-bar">
+            <div class="right-bar-container">
+                <!--....friend follow part....-->
+                <div class="freinds-requests">
+                    <h4>People You May Know</h4>
+                    {% for suggestion in suggestions %}
+                        {% if suggestion.username %}
+                            <div class="request">
+                                <a href="#" class="user">
+                                    <img src="{{ suggestion.profile.photo_profil.url }}" alt="">
+                                    <h5>{{ suggestion.profile.user.first_name }} {{ suggestion.profile.user.last_name }}</h5>
+                                </a>
+                                <div class="request-action">
+                                    <a href="{% url 'profile' suggestion.username %}">
+                                        <button type="submit" class="btn btn-blue" style="margin-left: 8rem;">View profil</button>
+                                    </a>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+    </div>
+    <!------------end right bar------------>
+<button id="load-more" style="background-color: transparent; color: var(--color-text); margin-top: -45rem; margin-left: 90rem;" >Read More</button>
+    {% block extra_js %}
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                var page = 2; // Initial page number to load additional posts
+                var isLoading = false; // Flag to prevent multiple simultaneous AJAX requests
+
+                function loadMorePosts() {
+                    if (!isLoading) {
+                        isLoading = true;
+                        $.ajax({
+                            url: window.location.href,
+                            type: 'GET',
+                            data: { page: page },
+                            success: function(data) {
+                                var newPosts = $(data).find('#feeds').html();
+                                $('#feeds').append(newPosts);
+                                page++;
+                                isLoading = false;
+
+                                // Check if fewer than 10 posts were loaded
+                                if ($(newPosts).filter('.feed').length < 10) {
+                                    $('#load-more').hide(); // Hide the button if fewer than 10 posts were returned
+                                } else {
+                                    // Re-append the button to the end of the post container
+                                    $('#load-more').appendTo('#feeds').show();
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error loading more posts:', error);
+                                isLoading = false;
+                            }
+                        });
+                    }
+                }
+
+                $('#load-more').click(function() {
+                    loadMorePosts();
+                });
+
+                // Initially check if we need to hide the button
+                if ($('#feeds .feed').length < 10) {
+                    $('#load-more').hide();
+                }
+            });
+        </script>
+    {% endblock %}
+{% endblock %}
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+    {% block extra_css %}
+        <style>
+            .comment-input{
+                margin: 25px 0;
+                padding: 5px 0;
+                width: 370%;
+                border-bottom: 2px solid #d9d9d9;
+                background: transparent;
+                color: var(--color-primary);
+            }
+            .save-button {
+                background-color: transparent;
+                color: var(--color-text);
+                border: 1px solid var(--color-text);
+                padding: 5px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background-color 0.3s, color 0.3s;
+                margin-left: 27rem;
+            }
+
+            /* Style for the button when it's clicked */
+            .save-button.saved {
+                background-color: var(--color-text);
+                color: var(--color-white);
+            }
+
+            .alert-success {
+                padding: 15px;
+                border: 1px solid #d6e9c6;
+                border-radius: 4px;
+                color: #3c763d;
+                background-color: #dff0d8;
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 9999;
+                display: none;
+            }
+            .alert-error {
+                padding: 15px;
+                border: 1px solid #ebccd1;
+                border-radius: 4px;
+                color: #a94442;
+                background-color: #f2dede;
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 9999;
+                display: none;
+            }
+
+            .positive {
+                margin-left: 30rem;
+                margin-top: .01rem;
+                color: #16c10e;
+            }
+            .neutral{
+                margin-left: 30rem;
+                margin-top: .01rem;
+                color: #edbe38;
+            }
+            .negative{
+                margin-left: 30rem;
+                margin-top: .01rem;
+                color: #da1321;
+            }
+            @media (max-width:1024px){
+                .positive {
+                    margin-left: 20rem;
+                    margin-top: .01rem;
+                    color: #16c10e;
+                }
+                .neutral{
+                    margin-left: 20rem;
+                    margin-top: .01rem;
+                    color: #edbe38;
+                }
+                .negative{
+                    margin-left: 20rem;
+                    margin-top: .01rem;
+                    color: #da1321;
+                }
+                .save-button{
+                    margin-left: 20rem;
+                }
+                .feed-bottom-content .interaction-button table .bookmark .save-button{
+                     margin-left: 5rem;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .update-comment table{
+                    font-size: 10px;
+                }
+
+                .feed-bottom-content .interaction-button .commentaire .comment_post .comment-input-container table{
+                    font-size: 10px;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .comment-content{
+                    margin-left: .5rem;
+                    margin-right: .5rem;
+
+                }
+                .comment-input{
+                    margin: 25px 0;
+                    padding: 5px 0;
+                    width: 170%;
+                    border-bottom: 2px solid #d9d9d9;
+                    background: transparent;
+                    color: var(--color-primary);
+                }
+
+            }
+            @media (max-width:768px){
+               .positive {
+                    margin-left: 10rem;
+                    margin-top: .01rem;
+                    color: #16c10e;
+               }
+                .neutral{
+                    margin-left: 10rem;
+                    margin-top: .01rem;
+                    color: #edbe38;
+                }
+                .negative{
+                    margin-left: 10rem;
+                    margin-top: .01rem;
+                    color: #da1321;
+                }
+                .feed-bottom-content .interaction-button table .bookmark .save-button{
+                     margin-left: 2rem;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .update-comment table{
+                    font-size: 10px;
+                }
+
+                .feed-bottom-content .interaction-button .commentaire .comment_post .comment-input-container table{
+                    font-size: 10px;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .comment-content{
+                    margin-left: .5rem;
+                    margin-right: .5rem;
+                }
+                .comment-input{
+                    margin: 25px 0;
+                    padding: 5px 0;
+                    width: 120%;
+                    border-bottom: 2px solid #d9d9d9;
+                    background: transparent;
+                    color: var(--color-primary);
+                }
+                .send-button{
+                    background-color: var(--color-primary);
+                    color: white;
+                    padding: 7px 15px;
+                    border: none;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    margin-left: 5rem;
+                }
+            }
+        </style>
+    {% endblock %}
+{% endblock %}

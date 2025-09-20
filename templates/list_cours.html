@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <!------------start feeds bar------------>
+    {% if messages %}
+        {% for message in messages %}
+            {% if message.tags == 'success' %}
+                <div id="successAlert" class="alert-success">{{ message }}</div>
+            {% elif message.tags == 'error' %}
+                <div id="errorAlert" class="alert-error">{{ message }}</div>
+            {% endif %}
+            <script>
+                window.onload = function() {
+                    var successAlert = document.getElementById('successAlert');
+                    var errorAlert = document.getElementById('errorAlert');
+                    if (successAlert) {
+                        successAlert.style.display = 'block';
+                        setTimeout(function(){
+                            successAlert.style.display = 'none';
+                        }, 2000);
+                    }
+                    if (errorAlert) {
+                        errorAlert.style.display = 'block';
+                        setTimeout(function(){
+                            errorAlert.style.display = 'none';
+                        }, 2000);
+                    }
+                };
+            </script>
+        {% endfor %}
+    {% endif %}
+    <div class="feeds-bar">
+        <div class="container">
+            {% if shared_cours %}
+                <div class="feeds">
+                    {% for cour in shared_cours %}
+                        <div class="feed">
+                            <div class="feed-top-content" data-cour_id="{{cour.id}}">
+                                <a href="{% url 'profile' cour.teacher.username %}" class="user">
+                                    <img src="{{ cour.teacher.profile.photo_profil.url }}" alt="">
+                                    <div>
+                                        <h5>{{cour.teacher.first_name}} {{cour.teacher.last_name}}</h5>
+                                        <small>{{cour.posted_at | date:"P M d Y"}}</small>
+                                    </div>
+                                </a>
+                                {% if cour.teacher == user %}
+                                    <div class="edit">
+                                        <span><i class="fa-solid fa-ellipsis"></i></span>
+                                        <ul class="edit-menu">
+                                            <a href="{% url 'up_cour' cour.id %}">
+                                                <button data-cour_id="{{ cour.id }}">
+                                                <i class="fa fa-pen"></i>Edit
+                                                </button>
+                                            </a>
+                                            <a href="{% url 'deletecour' cour.id %}">
+                                                <button data-cour_id="{{ cour.id }}">
+                                                    <i class="fa fa-trash"></i>Delete
+                                                </button>
+                                            </a>
+                                        </ul>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="feed-mid-content">
+                                <p style="color: var(--color-text); text-transform: capitalize">{{ cour.text_cour }}</p>
+                                <a href="{{ cour.file_cour.url }}">{{ cour.file_cour }}</a>.
+                            </div>
+                            <div class="feed-bottom-content">
+                                <div class="interaction-button">
+                                    <div class="commentaire">
+                                        <form id="comment-form" action="{% url 'add_cour_comment' cour.id %}" method="post">
+                                            {% csrf_token %}
+                                            <div class="comment_post">
+                                                <div class="comment-input-container">
+                                                    <input id="user_comment" type="text" name="courcomment_text" value="" class="comment-input" style="margin: 25px 0; padding: 5px 0; border-bottom: 2px solid #d9d9d9; background: transparent; color: var(--color-primary);" required>
+                                                    <button type="submit" class="send-button" style="background-color: var(--color-primary); color: white; padding: 7px 15px; border: none; border-radius: 5px; cursor: pointer;" onmouseover="this.style.backgroundColor='darkred'" onmouseout="this.style.backgroundColor='var(--color-primary)'">Comment</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <div class="comments-container">
+                                            {% for courcomment in cour.courcomment.all %}
+                                                <div class="comment" style="border: 1.5px solid transparent;">
+                                                    <div class="user">
+                                                        <a href="{% url 'profile' courcomment.user.username %}">
+                                                            <img src="{{ courcomment.user.profile.photo_profil.url }}">
+                                                        </a>
+                                                        <h5>{{ courcomment.user.first_name }} {{ courcomment.user.last_name }}</h5>
+                                                        <small>{{courcomment.comment_at | date:"P M d Y"}}</small>
+                                                    </div>
+                                                    <div class="comment-content" style="margin-top: 5px; margin-left: 35px; border: none !important;">
+                                                        <p>{{ courcomment.content }}</p>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% if relevant_cours %}
+                <div class="feeds">
+                    {% for cour in relevant_cours %}
+                        <div class="feed">
+                            <div class="feed-top-content" data-cour_id="{{cour.id}}">
+                                <a href="{% url 'profile' cour.teacher.username %}" class="user">
+                                    <img src="{{ cour.teacher.profile.photo_profil.url }}" alt="">
+                                    <div>
+                                        <h5>{{cour.teacher.first_name}} {{cour.teacher.last_name}}</h5>
+                                        <small>{{cour.posted_at | date:"P M d Y"}}</small>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="feed-mid-content">
+                                <p style="color: var(--color-text); text-transform: capitalize">{{ cour.text_cour }}</p>
+                                <a href="{{ cour.file_cour.url }}">{{ cour.file_cour }}</a>.
+                            </div>
+                            <div class="feed-bottom-content">
+                                <div class="interaction-button">
+                                    <div class="commentaire">
+                                        <form id="comment-form" action="{% url 'add_cour_comment' cour.id %}" method="post">
+                                            {% csrf_token %}
+                                            <div class="comment_post">
+                                                <div class="comment-input-container">
+                                                    <input id="user_comment" type="text" name="courcomment_text" value="" class="comment-input" style="margin: 25px 0; padding: 5px 0; border-bottom: 2px solid #d9d9d9; background: transparent; color: var(--color-primary);" required>
+                                                    <button type="submit" class="send-button" style="background-color: var(--color-primary); color: white; padding: 7px 15px; border: none; border-radius: 5px; cursor: pointer;" onmouseover="this.style.backgroundColor='darkred'" onmouseout="this.style.backgroundColor='var(--color-primary)'">Comment</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <div class="comments-container">
+                                            {% for courcomment in cour.courcomment.all %}
+                                                <div class="comment" style="border: 1.5px solid transparent;">
+                                                    <div class="user">
+                                                        <a href="{% url 'profile' courcomment.user.username %}">
+                                                            <img src="{{ courcomment.user.profile.photo_profil.url }}">
+                                                        </a>
+                                                        <h5>{{ courcomment.user.first_name }} {{ courcomment.user.last_name }}</h5>
+                                                        <small>{{courcomment.comment_at | date:"P M d Y"}}</small>
+                                                    </div>
+                                                    <div class="comment-content" style="margin-top: 5px; margin-left: 35px; border: none !important;">
+                                                        <p>{{ courcomment.content }}</p>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <!------------end feeds bar------------>
+{% endblock %}
+
+
+
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

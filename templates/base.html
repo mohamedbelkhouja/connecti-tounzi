@@ -1,0 +1,32 @@
+{% load static %}
+<html lang="en">
+ {% include 'head.html' %}
+<body>
+    <!----------------------------start nav bar----------------------------------->
+    {% if user.is_authenticated %}
+    <nav>
+        {% include 'navbar.html' %}
+    </nav>
+    <!----------------------------end nav bar------------------------------------->
+
+    <!----------------------------start main section------------------------------>
+    <main>
+        <!------------start left bar------------>
+        <div class="left-bar">
+            {% include 'leftbar.html' %}
+        </div>
+        <!------------end left bar------------>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <!---------------------start profile-popup--------------->
+    <div class="popup profile-popup hideform">
+        {% block popupprofile %}
+        {% endblock %}
+    </div>
+    <!---------------------end profile-popup----------------->
+    {% endif %}
+    <!----------------------------end main section-------------------------------->
+    {% include 'scripts.html' %}
+</body>
+</html>

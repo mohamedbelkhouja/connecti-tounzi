@@ -1,0 +1,46 @@
+body {
+    background-color: var(--color-white); /* Set the overall background color to white */
+}
+#mid{
+    position: relative;
+    width: 600px;
+    height: 200px;
+  }
+  #image{
+    height:64x;
+    width:64px;
+  }
+  #image2{
+    position:absolute;
+    top:45px;
+    left : 301px;
+    height:64x;
+    width:64px;
+  }
+  #gate {
+    background-image: url("http://5starsdesign.be/bg2.png");
+    margin-left: 350px;
+    margin-top: 37px;
+    position: absolute;
+    height: 50px;
+    width: 80%; /* Adjusted width */
+    left: 50%; /* Centered horizontally */
+    left: 0px;
+    top: 130px;
+    text-align: center;
+    font-family: "Arial Black", Gadget, sans-serif;
+    font-weight: bold;
+    font-size: 40px;
+    line-height: 50px;
+    background-color:var(--color-primary);
+    text-transform: uppercase;
+    background-size: 50px 50px;
+    color: white;
+    text-shadow: -2px 0 black, 0 2px black, 2px 0 black, 0 -2px black;
+  }
+  #image3{
+    margin-left: 15rem;
+    margin-bottom: 2rem;
+    height:800px;
+    width:800px;
+  }

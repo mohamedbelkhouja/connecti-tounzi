@@ -1,0 +1,395 @@
+{% load static %}
+    <script src="{% static 'js/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'js/feed.js' %}"></script>
+    <!--....popup du photo profile qui se trouve dans le navbar....-->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script>
+        $('#show').on('click', function () {
+            $('.hideform').show();
+        })
+        $('#close').on('click', function () {
+            $('.hideform').hide();
+            $('#show').show();
+        })
+    </script>
+<!--.................box notification....................-->
+    <script>
+        // Get reference to the notification button
+        let notificationButton = document.querySelector('.menu-item');
+
+        // Get reference to the notification box
+        let notificationBox = document.querySelector('.notification-box');
+
+        // Function to toggle the display of the notification box
+        function toggleNotificationBox() {
+            notificationBox.classList.toggle('open-notification');
+        }
+
+        // Add click event listener to the notification button
+        notificationButton.addEventListener('click', toggleNotificationBox);
+    </script>
+
+    <script>
+        function displayFileName() {
+            const input = document.getElementById('picture');
+            const label = document.getElementById('picture-label');
+            const fileName = document.getElementById('selected-image-name');
+
+            if (input.files && input.files.length > 0) {
+                const name = input.files[0].name;
+                fileName.textContent = name;
+            } else {
+                fileName.textContent = '';
+            }
+        }
+    </script>
+
+<!--.........................save posts...........................................-->
+<script>
+    // Function to toggle button style and text when clicked
+    function toggleSave(button, postId, saved) {
+        if (saved === 'true') {
+            // Make AJAX request to unsave the post
+            $.ajax({
+                url: '/unsave_post/' + postId + '/',
+                type: 'PUT',
+                success: function(response) {
+                    button.innerText = 'Save';
+                    button.classList.remove('saved');
+                    // Update localStorage to reflect unsave action
+                    localStorage.setItem('saved_' + postId, 'false');
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error unsaving post:', error);
+                }
+            });
+        } else {
+            // Make AJAX request to save the post
+            $.ajax({
+                url: '/save_post/' + postId + '/',
+                type: 'PUT',
+                success: function(response) {
+                    button.innerText = 'Unsave';
+                    button.classList.add('saved');
+                    // Update localStorage to reflect save action
+                    localStorage.setItem('saved_' + postId, 'true');
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error saving post:', error);
+                }
+            });
+        }
+    }
+
+    // Call toggleSave() function when the page is loaded
+    $(document).ready(function() {
+        // Loop through all save buttons and set their state based on localStorage
+        $('[id^="save-button-"]').each(function() {
+            var postId = $(this).attr('id').split('-')[2];
+            var saved = localStorage.getItem('saved_' + postId);
+            if (saved === 'true') {
+                $(this).text('Unsave').addClass('saved');
+            } else {
+                $(this).text('Save').removeClass('saved');
+            }
+        });
+    });
+
+    // Attach click event listener to all save buttons
+    $('[id^="save-button-"]').click(function() {
+        var postId = $(this).attr('id').split('-')[2];
+        var saved = localStorage.getItem('saved_' + postId);
+        var button = this;
+        toggleSave(button, postId, saved);
+        // Update localStorage with the saved state of this button
+        localStorage.setItem('saved_' + postId, saved === 'true' ? 'false' : 'true');
+    });
+
+</script>
+<!--.........................add posts...........................-->
+<script>
+    const videoList = document.getElementById("videoList");
+    const videoInput = document.getElementById("video");
+
+    videoInput.addEventListener("change", handleFiles);
+
+    function handleFiles() {
+        if (!this.files.length) {
+            videoList.innerHTML = "<p></p>";
+        } else {
+            const fileName = this.files[0].name;
+            videoList.innerHTML = "<p>" + fileName + "</p>";
+        }
+    }
+</script>
+<script>
+    const fileList = document.getElementById("fileList");
+    const fileInput = document.getElementById("file");
+
+    fileInput.addEventListener("change", handleFiles);
+
+    function handleFiles() {
+        if (!this.files.length) {
+            fileList.innerHTML = "<p></p>";
+        } else {
+            const fileName = this.files[0].name;
+            fileList.innerHTML = "<p>" + fileName + "</p>";
+        }
+    }
+</script>
+<script>
+    const picList = document.getElementById("picList");
+    const picInput = document.getElementById("picture");
+
+    picInput.addEventListener("change", handleFiles);
+
+    function handleFiles() {
+        if (!this.files.length) {
+            picList.innerHTML = "<p></p>";
+        } else {
+            const fileName = this.files[0].name;
+            picList.innerHTML = "<p>" + fileName + "</p>";
+        }
+    }
+</script>
+
+
+<!--.............update commentaire.................-->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        var updateCommentLinks = document.querySelectorAll('.update-comment-link');
+        updateCommentLinks.forEach(function(link) {
+            link.addEventListener('click', function(event) {
+                event.preventDefault();
+                var commentId = link.getAttribute('data-comment_id');
+                var updateCommentDiv = document.getElementById('update-comment-' + commentId);
+                if (updateCommentDiv.style.display === 'none') {
+                    updateCommentDiv.style.display = 'block';
+                } else {
+                    updateCommentDiv.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+
+<!--.........add cour bouton (share lessen)............-->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function(){
+        // Hide cours-form initially
+        $(".cours-form").hide();
+
+        // Show or hide cours-form based on button click
+        $("#share-lesson-btn").click(function(){
+            $(".cours-form").toggle();
+        });
+
+        // AJAX for submitting cours-form
+        $("#share-cours-btn").click(function(e){
+            // Prevent default form submission
+            e.preventDefault();
+
+            // Check if fields are filled
+            var textCours = $("#text1").val().trim();
+            var file = $("#filee").val();
+            var selectFiliere = $("select[name='filiere_selection']").val();
+
+            // Check if fields are empty
+            if ( file === '' || selectFiliere === null) {
+                // Display error message
+                alert("Please complete all necessary fields.");
+                return; // Stop further execution
+            }
+
+            // Proceed with form submission if all fields are filled
+            var formData = new FormData($("#cours-form")[0]);
+            $.ajax({
+                url: "{% url 'add_cours' %}",
+                type: 'post',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function(response){
+                    window.location.href = "{% url 'profile' username=request.user.username %}";
+                },
+                error: function(xhr, status, error){
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    });
+</script>
+
+
+
+
+<script>
+    const fileeList = document.getElementById("fileeList");
+    const fileeInput = document.getElementById("filee");
+
+    fileeInput.addEventListener("change", handleFiles);
+
+    function handleFiles() {
+        if (!this.files.length) {
+            fileeList.innerHTML = "<p></p>";
+        } else {
+            const fileName = this.files[0].name;
+            fileeList.innerHTML = "<p>" + fileName + "</p>";
+        }
+    }
+</script>
+<!--...............reel page...................-->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Code to execute after the DOM is fully loaded
+      const showArchive = document.getElementById('show_archive');
+      const archive = document.querySelector('.archive');
+
+      // Check if elements exist before adding event listeners
+      if (showArchive && archive) {
+        showArchive.addEventListener('click', function() {
+          archive.classList.toggle('hideform_archive');
+        });
+      }
+    });
+
+    setInterval(function(){
+      $("#image").rotate({ count:99999, forceJS:true, duration: 4 });
+    },52);
+
+    setInterval(function(){
+      $("#image2").rotate({ count:99999, forceJS:true, endDeg:-360, duration: 4 });
+    },52);
+
+    /*
+    jQuery-Rotate-Plugin v0.2 by anatol.at
+    http://jsfiddle.net/Anatol/T6kDR/
+    */
+    $.fn.rotate=function(options) {
+      var $this=$(this), prefixes, opts, wait4css=0;
+      prefixes=['-Webkit-', '-Moz-', '-O-', '-ms-', ''];
+      opts=$.extend({
+        startDeg: false,
+        endDeg: 360,
+        duration: 1,
+        count: 1,
+        easing: 'linear',
+        animate: {},
+        forceJS: false
+      }, options);
+
+      function supports(prop) {
+        var can=false, style=document.createElement('div').style;
+        $.each(prefixes, function(i, prefix) {
+          if (style[prefix.replace(/\-/g, '')+prop]==='') {
+            can=true;
+          }
+        });
+        return can;
+      }
+
+      function prefixed(prop, value) {
+        var css={};
+        if (!supports.transform) {
+          return css;
+        }
+        $.each(prefixes, function(i, prefix) {
+          css[prefix.toLowerCase()+prop]=value || '';
+        });
+        return css;
+      }
+
+      function generateFilter(deg) {
+        var rot, cos, sin, matrix;
+        if (supports.transform) {
+          return '';
+        }
+        rot=deg>=0 ? Math.PI*deg/180 : Math.PI*(360+deg)/180;
+        cos=Math.cos(rot);
+        sin=Math.sin(rot);
+        matrix='M11='+cos+',M12='+(-sin)+',M21='+sin+',M22='+cos+',SizingMethod="auto expand"';
+        return 'progid:DXImageTransform.Microsoft.Matrix('+matrix+')';
+      }
+
+      supports.transform=supports('Transform');
+      supports.transition=supports('Transition');
+
+      opts.endDeg*=opts.count;
+      opts.duration*=opts.count;
+
+      if (supports.transition && !opts.forceJS) { // CSS-Transition
+        if ((/Firefox/).test(navigator.userAgent)) {
+          wait4css=(!options||!options.animate)&&(opts.startDeg===false||opts.startDeg>=0)?0:25;
+        }
+        $this.queue(function(next) {
+          if (opts.startDeg!==false) {
+            $this.css(prefixed('transform', 'rotate('+opts.startDeg+'deg)'));
+          }
+          setTimeout(function() {
+            $this
+              .css(prefixed('transition', 'all '+opts.duration+'s '+opts.easing))
+              .css(prefixed('transform', 'rotate('+opts.endDeg+'deg)'))
+              .css(opts.animate);
+          }, wait4css);
+
+          setTimeout(function() {
+            $this.css(prefixed('transition'));
+            if (!opts.persist) {
+              $this.css(prefixed('transform'));
+            }
+            next();
+          }, (opts.duration*1000)-wait4css);
+        });
+
+      } else { // JavaScript-Animation + filter
+        if (opts.startDeg===false) {
+          opts.startDeg=$this.data('rotated') || 0;
+        }
+        opts.animate.perc=100;
+
+        $this.animate(opts.animate, {
+          duration: opts.duration*1000,
+          easing: $.easing[opts.easing] ? opts.easing : '',
+          step: function(perc, fx) {
+            var deg;
+            if (fx.prop==='perc') {
+              deg=opts.startDeg+(opts.endDeg-opts.startDeg)*perc/100;
+              $this
+                .css(prefixed('transform', 'rotate('+deg+'deg)'))
+                .css('filter', generateFilter(deg));
+            }
+          },
+          complete: function() {
+            if (opts.persist) {
+              while (opts.endDeg>=360) {
+                opts.endDeg-=360;
+              }
+            } else {
+              opts.endDeg=0;
+              $this.css(prefixed('transform'));
+            }
+            $this.css('perc', 0).data('rotated', opts.endDeg);
+          }
+        });
+      }
+
+      return $this;
+    };
+</script>
+
+
+<!--...............question boutton...................-->
+<script>
+    function validateForm() {
+        const teacherSelection = document.getElementById('teacher_selection');
+        if (teacherSelection.value === "--select teacher--") {
+            alert('Please select a teacher from the dropdown menu.');
+            return false;
+        }
+        return true;
+    }
+</script>

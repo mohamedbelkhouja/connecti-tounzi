@@ -1,0 +1,86 @@
+{% load static %}
+<div class="nav-container">
+    <!----------nav left---------->
+    <div class="nav-left">
+        <a href="/home" class="logo"><img src="{% static 'img/connecty_logo.svg' %}" alt=""></a>
+{#        <a href="#" class="hidden-icon"><i class="fa fa-home"></i></a>#}
+<!--        <a href="#" class="hidden-icon"><i class="fa fa-user"></i></a>-->
+        <div class="nav-search">
+            <form action="{% url 'search-users' %}" method="get">
+                <span><i class="fa fas fa-search"></i></span>
+                <input type="search" name="q" placeholder="Search for users">
+            </form>
+        </div>
+    </div>
+    <!----------nav right----------->
+    {% if user.is_authenticated %}
+    <div class="nav-right">
+<!--        <button class="hidden-icon message-icon"><i class="fa far fa-envelope"></i></button>-->
+<!--        <a href="#" class="tooltip"><i class="fa-solid fa-wifi"></i><span class="tooltiptext">Statut</span></a>-->
+        <a href="#" class="tooltip menu-item">
+            <i class="fa-solid fa-bell" onclick="openCard()"></i>
+            <span class="tooltiptext">Notifications</span>
+            <!--<small class="notfy-counter">7+</small>-->
+        </a>
+        <div class="notification-box" id="card">
+                    <div>
+                        <div class="user">
+                            <img src="{% static 'img/StoryProfile7.jpg' %}" alt="">
+                        </div>
+                        <div class="notification-body">
+                            <b>Maria Milli</b> accepted your friend request
+                            <small class="text-gry">1 Days Ago</small>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="user">
+                            <img src="{% static 'img/StoryProfile7.jpg' %}" alt="">
+                        </div>
+                        <div class="notification-body">
+                            <b>Maria Milli</b> commented on your post
+                            <small class="text-gry">6 Hour Ago</small>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="user">
+                            <img src="{% static 'img/StoryProfile7.jpg' %}" alt="">
+                        </div>
+                        <div class="notification-body">
+                            <b>Maria Milli</b> liked on your post
+                            <small class="text-gry">Just Now</small>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="user">
+                            <img src="{% static 'img/StoryProfile7.jpg' %}" alt="">
+                        </div>
+                        <div class="notification-body">
+                            <b>Maria Milli</b> and <b>5 other</b> liked on your post
+                            <small class="text-gry">1 Days Ago</small>
+                        </div>
+                    </div>
+        </div>
+        {% if user.profile.statut == 'teacher' %}
+{#            <a href="#" class="tooltip"><i class="fa-solid fa-user-graduate"></i><span class="tooltiptext">Etudiant</span></a>#}
+        {% elif user.profile.statut == 'student' %}
+            <a href="#" class="tooltip"><i class="fa-solid fa-user-tie"></i><span class="tooltiptext">Prof</span></a>
+        {% endif %}
+        <button class="fav-icon tooltip">
+            <a href="{% url 'saves' %}">
+                <i class="fa-solid fa-star"></i>
+                <span class="tooltiptext">Saved</span>
+            </a>
+        </button>
+        <button class="moon-icon"><i class="fa far fa-moon"></i></button>
+        <button class="sun-icon"><i class="fa far fa-sun"></i></button>
+        <a class="hidden-icon" style="display: flex; align-items: center; gap: 10px;" href="{% url 'profile' request.user.username %}">
+            <img class="hidden-icon" src="{{ user.profile.photo_profil.url }}" alt="" style="width: 32px; aspect-ratio: 1/1; border-radius: 50%; transition: .3s ease;">
+        </a>
+        <button class="menu-bar hidden-icon"><i class="fa fa-bars"></i></button>
+        <a class="user">
+            <img src="{{ user.profile.photo_profil.url }}" alt="" id="show">
+            <h4>{{ request.user.first_name }} {{ request.user.last_name }}</h4>
+        </a>
+    </div>
+    {% endif %}
+</div>

@@ -1,0 +1,314 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<div style="text-align: center; font-size: 25px;" class="page-container"> <!-- Add a container element and apply center alignment -->
+    {{ posts|length}} Liked Posts
+    <div class="posts-container">
+        <div style="text-align: left; margin: 0 auto;" class="page-container"> <!-- Left-align the post text -->
+            <!-- Display post content here -->
+            <div class="feeds">
+                {% for post in posts %}
+                <div class="feed">
+                        <div class="feed-top-content" data-post_id="{{post.id}}">
+                            <a href="{% url 'profile' post.creater.username %}" class="user">
+                                <img src="{{ post.creater.profile.photo_profil.url }}" alt="">
+                                <div>
+                                    <h5>{{post.creater.first_name}} {{post.creater.last_name}}</h5>
+                                    <small>{{post.date_created | date:"P M d Y"}}</small>
+                                </div>
+                            </a>
+                            {% if post.creater == user %}
+                                <div class="edit">
+                                    <span><i class="fa-solid fa-ellipsis"></i></span>
+                                    <ul class="edit-menu">
+                                        <a href="{% url 'edit' post.id %}">
+                                            <button data-post_id="{{ post.id }}">
+                                            <i class="fa fa-pen"></i>Edit
+                                            </button>
+                                        </a>
+                                        <a href="{% url 'deletepost' post.id %}">
+                                            <button data-post_id="{{ post.id }}"><i class="fa fa-trash"></i>Delete</button>
+                                        </a>
+                                    </ul>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="feed-mid-content">
+                            <p style="color: var(--color-text); text-transform: capitalize">{{ post.content.first.content_text }}</p>
+
+                             {% if post.content.first.content_file %}
+                                <a href="{{ post.content.first.content_file.url }}">{{ post.content.first.content_file }}</a>.
+                            {% endif %}
+
+                            {% if post.content.first.content_image %}
+                                <img src="{{ post.content.first.content_image.url }}" alt="">
+                            {% endif %}
+
+                            {% if post.content.first.content_video %}
+                                <video width="760" height="480" style="margin-bottom: 1rem; margin-top: 1rem; border-radius: .5rem" controls>
+                                    <source src="{{ post.content.first.content_video.url }}" type="video/mp4">
+                                </video>
+                            {% endif %}
+
+                        </div>
+                        <div class="feed-bottom-content">
+                            <div class="interaction-button">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <a href="{% url 'like' post.id %}" class="like-count" style="color: var(--color-soft);">
+                                                   <i class="fa-regular fa-heart" style="color: var(--color-text);"></i>
+                                                   <span data-post_id="{{ post.id }}">{{ post.post_like.count }}</span>Likes
+                                               </a>
+                                            </td>
+                                            <td>
+                                                <span style="margin-left: 1rem;">
+                                                    <i class="fa-regular fa-comment" style="color: var(--color-text);"></i>
+                                                    <span class="comment-count" data-post_id="{{ post.id }}">{{ post.comments.count }}</span>Comments
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <div class="bookmark">
+                                                    <button class="save-button" id="save-button-{{ post.id }}" onclick="toggleSave(this, '{{ post.id }}', '{% if user in post.savers.all %}true{% else %}false{% endif %}')"  >
+                                                        {% if user in post.savers.all %}
+                                                            Unsave
+                                                        {% else %}
+                                                            Save
+                                                        {% endif %}
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div class="commentaire">
+                                        <div class="comments-container">
+                                            {% for comment in post.comments.all %}
+                                                <div class="comment" style="border: 1.5px solid transparent;">
+                                                    <div class="user">
+                                                        <a href="{% url 'profile' comment.user.username %}">
+                                                            <img src="{{ comment.user.profile.photo_profil.url }}">
+                                                        </a>
+                                                        <h5>{{ comment.user.first_name }} {{ comment.user.last_name }}</h5>
+                                                        <small>{{comment.timestamp | date:"P M d Y"}}</small>
+                                                        {% if comment.user == user %}
+                                                        <div>
+                                                            <a href="#" class="update-comment-link" data-comment_id="{{ comment.id }}">
+                                                                <button data-comment_id="{{ comment.id }}" style="background: transparent; color: var(--color-primary); cursor: pointer;">
+                                                                <i class="fa fa-pen"></i>
+                                                                </button>
+                                                            </a>
+                                                            <a href="{% url 'deletecomment' comment.id %}">
+                                                                <button data-comment_id="{{ comment.id }}" style="background: transparent; color: var(--color-primary); cursor: pointer;">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            </a>
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
+                                                   <div class="comment-content" style="margin-top: 5px; margin-left: 35px; border: none !important;">
+                                                        <p>{{ comment.content }}</p>
+                                                        {% if comment.sentiment == 'Positive' %}
+                                                            <p class="positive" >💚 {{ comment.sentiment }}</p>
+                                                        {% elif comment.sentiment == 'Neutral' %}
+                                                            <p class="neutral">😐 {{ comment.sentiment }}</p>
+                                                        {% elif comment.sentiment == 'Negative' %}
+                                                            <p class="negative" >💔 {{ comment.sentiment }}</p>
+                                                        {% endif %}
+                                                   </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+        {% block extra_css %}
+        <style>
+            .comment-input{
+                margin: 25px 0;
+                padding: 5px 0;
+                width: 370%;
+                border-bottom: 2px solid #d9d9d9;
+                background: transparent;
+                color: var(--color-primary);
+            }
+            .save-button {
+                background-color: transparent;
+                color: var(--color-text);
+                border: 1px solid var(--color-text);
+                padding: 5px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background-color 0.3s, color 0.3s;
+                margin-left: 27rem;
+            }
+
+            /* Style for the button when it's clicked */
+            .save-button.saved {
+                background-color: var(--color-text);
+                color: var(--color-white);
+            }
+            .positive {
+                margin-left: 30rem;
+                margin-top: .01rem;
+                color: #16c10e;
+            }
+            .neutral{
+                margin-left: 30rem;
+                margin-top: .01rem;
+                color: #edbe38;
+            }
+            .negative{
+                margin-left: 30rem;
+                margin-top: .01rem;
+                color: #da1321;
+            }
+            @media (max-width:1024px){
+                .positive {
+                    margin-left: 20rem;
+                    margin-top: .01rem;
+                    color: #16c10e;
+                }
+                .neutral{
+                    margin-left: 20rem;
+                    margin-top: .01rem;
+                    color: #edbe38;
+                }
+                .negative{
+                    margin-left: 20rem;
+                    margin-top: .01rem;
+                    color: #da1321;
+                }
+                .save-button{
+                    margin-left: 20rem;
+                }
+                .feed-bottom-content .interaction-button table .bookmark .save-button{
+                     margin-left: 5rem;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .update-comment table{
+                    font-size: 10px;
+                }
+
+                .feed-bottom-content .interaction-button .commentaire .comment_post .comment-input-container table{
+                    font-size: 10px;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .comment-content{
+                    margin-left: .5rem;
+                    margin-right: .5rem;
+
+                }
+                .comment-input{
+                    margin: 25px 0;
+                    padding: 5px 0;
+                    width: 170%;
+                    border-bottom: 2px solid #d9d9d9;
+                    background: transparent;
+                    color: var(--color-primary);
+                }
+
+            }
+            @media (max-width:768px){
+               .positive {
+                    margin-left: 10rem;
+                    margin-top: .01rem;
+                    color: #16c10e;
+               }
+                .neutral{
+                    margin-left: 10rem;
+                    margin-top: .01rem;
+                    color: #edbe38;
+                }
+                .negative{
+                    margin-left: 10rem;
+                    margin-top: .01rem;
+                    color: #da1321;
+                }
+                .feed-bottom-content .interaction-button table .bookmark .save-button{
+                     margin-left: 2rem;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .update-comment table{
+                    font-size: 10px;
+                }
+
+                .feed-bottom-content .interaction-button .commentaire .comment_post .comment-input-container table{
+                    font-size: 10px;
+                }
+                .feed-bottom-content .interaction-button .commentaire .comments-container .comment-content{
+                    margin-left: .5rem;
+                    margin-right: .5rem;
+                }
+                .comment-input{
+                    margin: 25px 0;
+                    padding: 5px 0;
+                    width: 120%;
+                    border-bottom: 2px solid #d9d9d9;
+                    background: transparent;
+                    color: var(--color-primary);
+                }
+                .send-button{
+                    background-color: var(--color-primary);
+                    color: white;
+                    padding: 7px 15px;
+                    border: none;
+                    border-radius: 5px;
+                    cursor: pointer;
+                    margin-left: 5rem;
+                }
+            }
+        </style>
+    {% endblock %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Share action
+        document.querySelectorAll('.share-button').forEach(function(button) {
+            button.addEventListener('click', function(event) {
+                event.preventDefault();
+                var post_id = this.getAttribute('data-post_id');
+
+                fetch('{% url "share_post" post_id=post_id %}', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    }
+                }).then(function(response) {
+                    if (response.ok) {
+                        // Assuming the response contains JSON data with updated post information
+                        return response.json();
+                    } else {
+                        throw new Error('Network response was not ok');
+                    }
+                }).then(function(data) {
+                    // Handle the response data, e.g., update UI with new post information
+                    console.log('Post shared successfully:', data);
+                }).catch(function(error) {
+                    console.error('Error:', error);
+                });
+            });
+        });
+    });
+    </script>
+
+{% endblock %}

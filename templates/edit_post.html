@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="feeds-bar">
+    <div class="container">
+        <div class="post-form">
+            <form action="{% url 'editpost' post.id %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                        <div class="user post-form-top">
+                            <img src="{{ user.profile.photo_profil.url }}" alt="">
+                            <input type="text" name="text" id="text" value="{{post.content.first.content_text}}">
+                            <button type="submit" class="btn btn-primary">Edit</button>
+                        </div>
+                        <div class="post-categories">
+                            <label for="picture">
+                                <input type="file" name="picture" id="picture" accept="image/jpeg,image/png,image/webp,image/gif" >
+                                <span id="fileSelect" ><i style="margin-right: .5rem" class="fa far fa-image"></i>Photo</span>
+                                <div id="picList">
+                                    <p>{{ post.content.first.content_image.name }}</p>
+                                </div>
+                            </label>
+                            <label for="video">
+                                <input type="file" name="video" id="video" accept="video/mp4" >
+                                <span><i style="margin-right: .5rem" class="fas fa-video"></i>Video</span>
+                                <div id="videoList">
+                                    <p>{{ post.content.first.content_video.name }}</p>
+                                </div>
+                            </label>
+                            <label for="file">
+                                <input type="file" name="file" id="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx" >
+                                <span><i style="margin-right: .5rem" class="fa-solid fa-file"></i>File</span>
+                                <div id="fileList">
+                                    <p>{{post.content.first.content_file.name}}</p>
+                                </div>
+                            </label>
+                        </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

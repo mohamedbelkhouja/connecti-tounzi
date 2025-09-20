@@ -1,0 +1,243 @@
+
+{% load static %}
+
+    <!------------start feeds bar------------>
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'success' %}
+            <div id="successAlert" class="alert-success">{{ message }}</div>
+        {% elif message.tags == 'error' %}
+            <div id="errorAlert" class="alert-error">{{ message }}</div>
+        {% endif %}
+        <script>
+            // Display message and hide after 2 seconds
+            window.onload = function() {
+                var successAlert = document.getElementById('successAlert');
+                var errorAlert = document.getElementById('errorAlert');
+                if (successAlert) {
+                    successAlert.style.display = 'block';
+                    setTimeout(function(){
+                        successAlert.style.display = 'none';
+                    }, 70000); // 2 seconds
+                }
+                if (errorAlert) {
+                    errorAlert.style.display = 'block';
+                    setTimeout(function(){
+                        errorAlert.style.display = 'none';
+                    }, 70000); // 2 seconds
+                }
+            };
+        </script>
+    {% endfor %}
+{% endif %}
+    <div class="feeds-bar">
+            <div class="container">
+                <!--....start story part....-->
+                
+                <!--....Add post part....-->
+                <div class="post-form">
+                    <form action="{% url 'createpost' %}" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="user post-form-top">
+                            <img src="{{ user.profile.photo_profil.url }}" alt="">
+                            <input type="text" name="text" id="text" placeholder="What's on your mind ?">
+                            <button type="submit" class="btn btn-primary">Publish</button>
+                        </div>
+                        <div class="post-categories">
+                            <label for="picture">
+                                <input type="file" name="picture" id="picture" accept="image/jpeg,image/png,image/webp,image/gif" >
+                                <span id="fileSelect" ><i style="margin-right: .5rem" class="fa far fa-image"></i>Photo</span>
+                                <div id="picList">
+                                    <p></p>
+                                </div>
+                            </label>
+                            <label for="video">
+                                <input type="file" name="video" id="video" accept="video/mp4">
+                                <span><i style="margin-right: .5rem" class="fas fa-video"></i>Video</span>
+                                <div id="videoList">
+                                    <p></p>
+                                </div>
+                            </label>
+                            <label for="file">
+                                <input type="file" name="file" id="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.ppt,.pptx" >
+                                <span><i style="margin-right: .5rem" class="fa-solid fa-file"></i>File</span>
+                                <div id="fileList">
+                                    <p></p>
+                                </div>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <!--....Feeds post part....-->
+                <div class="feeds">
+                    {% for post in posts %}
+                    <div class="feed">
+                            <div class="feed-top-content" data-post_id="{{post.id}}">
+                                <a href="{% url 'profile' post.creater.username %}" class="user">
+                                    <img src="{{ post.creater.profile.photo_profil.url }}" alt="">
+                                    <div>
+                                        <h5>{{post.creater.first_name}} {{post.creater.last_name}}</h5>
+                                        <small>{{post.date_created | date:"P M d Y"}}</small>
+                                    </div>
+                                </a>
+                                {% if post.creater == user %}
+                                    <a href="{% url 'post_statistics' post.id %}" class="btn btn-primary" >
+                                        <i class="fa-solid fa-chart-column"></i>
+                                    </a>
+                                {%endif%}
+                                {% if post.creater == user %}
+                                    <div class="edit">
+                                        <span><i class="fa-solid fa-ellipsis"></i></span>
+                                        <ul class="edit-menu">
+                                            <a href="{% url 'edit' post.id %}">
+                                                <button data-post_id="{{ post.id }}">
+                                                <i class="fa fa-pen"></i>Edit
+                                                </button>
+                                            </a>
+                                            <a href="{% url 'deletepost' post.id %}">
+                                                <button data-post_id="{{ post.id }}">
+                                                    <i class="fa fa-trash"></i>Delete
+                                                </button>
+                                            </a>
+                                        </ul>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="feed-mid-content">
+                                <p style="color: var(--color-text); text-transform: capitalize">{{ post.content.first.content_text }}</p>
+
+                                 {% if post.content.first.content_file %}
+                                    <a href="{{ post.content.first.content_file.url }}">{{ post.content.first.content_file }}</a>.
+                                {% endif %}
+
+                                {% if post.content.first.content_image %}
+                                    <img src="{{ post.content.first.content_image.url }}" alt="">
+                                {% endif %}
+
+                                {% if post.content.first.content_video %}
+                                    <video width="760" height="480" controls>
+                                        <source src="{{ post.content.first.content_video.url }}" type="video/mp4">
+                                    </video>
+                                {% endif %}
+                            </div>
+                            <div class="feed-bottom-content">
+                                <div class="interaction-button">
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <a href="{% url 'like' post.id %}" class="like-count" style="color: var(--color-soft);">
+                                                    <i class="fa-regular fa-heart" style="color: var(--color-text);"></i>
+                                                </a>
+                                                <a href="{% url 'post_likes' post.id %}" style="color: var(--color-soft);">
+                                                    <span data-post_id="{{ post.id }}">{{ post.post_like.count }}</span>Likes
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <span style="margin-left: 1rem;">
+                                                    <i class="fa-regular fa-comment" style="color: var(--color-text);"></i>
+                                                    <span class="comment-count" data-post_id="{{ post.id }}">{{ post.comments.count }}</span>Comments
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <form action="{% url 'share_post' post.id %}" method="post">
+                                                    {% csrf_token %}
+                                                    <button type="submit" style="margin-left: 1rem; background: transparent; cursor: pointer">
+                                                        <i class="fa-solid fa-share-from-square" style="color: var(--color-text);"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                            <td>
+                                                <div class="bookmark">
+                                                    <button class="save-button" id="save-button-{{ post.id }}" onclick="toggleSave(this, '{{ post.id }}', '{% if user in post.savers.all %}true{% else %}false{% endif %}')">
+                                                        {% if user in post.savers.all %}
+                                                            Unsave
+                                                        {% else %}
+                                                            Save
+                                                        {% endif %}
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div class="commentaire">
+                                        <form id="comment-form" action="{% url 'add_comment' post.id %}" method="post">
+                                            {% csrf_token %}
+                                            <div class="comment_post">
+                                                <div class="comment-input-container">
+                                                    <table>
+                                                        <tr>
+                                                            <td>
+                                                                 <input id="user_comment" type="text" name="comment_text" value="" class="comment-input"  required>
+                                                            </td>
+                                                            <td>
+                                                                <button type="submit" class="send-button" onmouseover="this.style.backgroundColor='darkred'" onmouseout="this.style.backgroundColor='var(--color-primary)'">Comment</button>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <div class="comments-container">
+                                            {% for comment in post.comments.all %}
+                                                <div class="comment" style="border: 1.5px solid transparent;">
+                                                    <div class="user">
+                                                        <a href="{% url 'profile' comment.user.username %}">
+                                                            <img src="{{ comment.user.profile.photo_profil.url }}">
+                                                        </a>
+                                                        <h5>{{ comment.user.first_name }} {{ comment.user.last_name }}</h5>
+                                                        <small>{{comment.timestamp | date:"P M d Y"}}</small>
+                                                        {% if comment.user == user %}
+                                                        <div>
+                                                            <a href="#" class="update-comment-link" data-comment_id="{{ comment.id }}">
+                                                                <button data-comment_id="{{ comment.id }}" style="background: transparent; color: var(--color-primary); cursor: pointer;">
+                                                                <i class="fa fa-pen"></i>
+                                                                </button>
+                                                            </a>
+                                                            <a href="{% url 'deletecomment' comment.id %}">
+                                                                <button data-comment_id="{{ comment.id }}" style="background: transparent; color: var(--color-primary); cursor: pointer;">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            </a>
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
+                                                    <div class="comment-content" style="margin-top: .5rem; margin-left: 1rem; border: none !important;">
+                                                        <p>{{ comment.content }}</p>
+                                                        {% if comment.sentiment == 'Positive' %}
+                                                            <p class="positive" >💚 {{ comment.sentiment }}</p>
+                                                        {% elif comment.sentiment == 'Neutral' %}
+                                                            <p class="neutral">😐 {{ comment.sentiment }}</p>
+                                                        {% elif comment.sentiment == 'Negative' %}
+                                                            <p class="negative" >💔 {{ comment.sentiment }}</p>
+                                                        {% endif %}
+                                                   </div>
+                                                    <div class="update-comment" id="update-comment-{{ comment.id }}" style="display: none; background: var(--color-bg); border-radius: 1rem; margin-left: 1.5rem; padding: 1rem 1rem;">
+                                                        <form id="update-comment-form-{{ comment.id }}" action="{% url 'update_comment' post.id comment.id %}" method="post">
+                                                            {% csrf_token %}
+                                                            <table>
+                                                                <tr>
+                                                                   <td>
+                                                                       <input type="text" name="comment_text" value="{{ comment.content }}" style="margin: 25px 0; padding: 5px 0; border-bottom: 2px solid #d9d9d9; width: 320%; background: transparent; color: var(--color-primary);" required>
+                                                                   </td>
+                                                                    <td>
+                                                                        <button type="submit" style="background-color: var(--color-primary); color: white; cursor: pointer; padding: 7px 15px; border: none; border-radius: 5px; margin-left: 23rem;">Update Comment</button>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+    </div>
+    <!------------end feeds bar------------>
+
+
+
