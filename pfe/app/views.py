@@ -198,7 +198,7 @@ def signup(request):
 
             profile.save()
             # Send verification email
-            sender_email = 'raidasiala1@gmail.com'  # Replace with your sender email address
+            sender_email = 'your_email@gmail.com'  # Replace with your sender email address
             password = 'izqk rgzo qjqn litu'  # Replace with your email account password
             send_verification_email(myuser, sender_email, password, request)
 
@@ -984,7 +984,7 @@ def forgot_password(request):
         email = request.POST.get('email')
         try:
             user = User.objects.get(email=email)
-            sender_email = 'raidasiala1@gmail.com'
+            sender_email = 'your_email@gmail.com'
             email_password = 'izqk rgzo qjqn litu'  # Replace with your email password
             send_reset_password_email(user, sender_email, email_password, request)
             return redirect('forgot_password')
