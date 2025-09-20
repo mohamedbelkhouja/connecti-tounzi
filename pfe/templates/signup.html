@@ -1,0 +1,435 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign UP</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+	<script src="https://kit.fontawesome.com/a81368914c.js"></script>
+    <!-- mycss -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+    <center>
+        <div class="message-container">
+            {% for message in messages %}
+                <div class="alert alert-danger" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    </center>
+
+     <div class="logo">
+        <img src="{% static 'img/connecty_logo.svg' %}" alt="">
+    </div>
+    <img src="{% static 'img/wavee.svg' %}" class="wave" alt="">
+    <div class="container">
+        <div class="img">
+            <img src="{% static 'img/undraw_online_discussion_re_nn7e.svg' %}" alt="">
+        </div>
+        <!-- Login Content -->
+         <div class="login-content">
+
+            <form action="/signup/" method="post" class="form-login" enctype="multipart/form-data">
+            {% csrf_token %}
+                <h2 class="title">Sign up</h2>
+                <!-- Input Username -->
+                <div class="input-div one">
+                    <div class="i">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="div">
+                        <h5>Username</h5>
+                        <input type="text" class="input" value="" id="username" name="username" required>
+                    </div>
+                </div>
+                <!-- End Input Username -->
+
+                 <!-- Input Firstname -->
+                <div class="input-div one">
+                    <div class="i">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="div">
+                        <h5>First Name</h5>
+                        <input type="text" class="input" value="" id="fname" name="fname" required>
+                    </div>
+                </div>
+                <!-- End Input Firstname -->
+
+                 <!-- Input Lastname -->
+                <div class="input-div one">
+                    <div class="i">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="div">
+                        <h5>Last Name</h5>
+                        <input type="text" class="input" value="" id="lname" name="lname" required>
+                    </div>
+                </div>
+                <!-- End Input Lastname -->
+
+                <!-- Input Email -->
+                <div class="input-div one">
+                    <div class="i">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="div">
+                        <h5>Email</h5>
+                        <input type="email" class="input" value="" id="email" name="email"  required>
+                    </div>
+                </div>
+                <!-- End Input Email -->
+
+                <!-- Input Password -->
+                <div class="input-div pass">
+                    <div class="i">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="div">
+                        <h5>Password</h5>
+                        <input type="password" class="input" id="pass1" name="pass1" value="" minlength="8" required>
+                    </div>
+                </div>
+                <!-- End Input Password -->
+
+                <!-- Input ConfirmPassword -->
+                <div class="input-div pass">
+                    <div class="i">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="div">
+                        <h5> Confirm Password</h5>
+                        <input type="password" class="input" id="pass2" name="pass2" value="" minlength="8" required>
+                    </div>
+                </div>
+                <!-- End Input ConfirmPassword -->
+
+                <!-- Input Image -->
+                <div class="input-div one">
+                    <div class="i">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="div">
+                        <h5>Profile Photo</h5>
+                        <input type="file" class="input" id="file" name="file" value="" accept="image/*" required>
+                    </div>
+                </div>
+                <!-- End Input Image -->
+
+                <!-- Select Gender -->
+<!--                <div class="input-div pass">-->
+<!--                    <div class="i">-->
+<!--                        <i class="fas fa-user-friends"></i>-->
+<!--                    </div>-->
+<!--                    <select name="gender" class="div" required>-->
+<!--                        <option selected disabled>Select your gender</option>-->
+<!--                        <option value="homme">Male</option>-->
+<!--                        <option value="femme">Female</option>-->
+<!--                    </select>-->
+<!--                </div>-->
+                <!-- End Select Gender -->
+
+                <!-- Input Phone -->
+<!--                <div class="input-div pass">-->
+<!--                    <div class="i">-->
+<!--                        <i class="fas fa-phone-alt"></i>-->
+<!--                    </div>-->
+<!--                    <div class="div">-->
+<!--                        <h5>Number phone</h5>-->
+<!--                        <input type="tel" class="input" x-autocompletetype="tel"  pattern="[0-9]+" required minlength="8" maxlength="8" required>-->
+<!--                    </div>-->
+<!--                </div>-->
+                <!-- End Input Phone -->
+
+                <!-- Select Statut -->
+                <div class="input-div one">
+                    <div class="i">
+                        <i class="fas fa-user-edit"></i>
+                    </div>
+                    <select name="statut" class="div" id="statut" required>
+                        <option selected disabled>Select your statut</option>
+						<option value="student">Student</option>
+						<option value="teacher">Teacher</option>
+						<option value="Others">Others</option> <!-- Capital "O" here -->
+                    </select>
+                </div>
+
+                <div id="studentFields" style="display: none;">
+                    <!-- Input Birth date -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="div">
+                            <input type="date" class="input" id="birthDateStudent" name="birthDateStudent" value="" >
+                        </div>
+                    </div>
+                    <!-- End Input Birth date -->
+                    <br>
+                    <!-- Input Num Inscription -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="div">
+                            <h5>Registration Number</h5>
+                            <input type="text" class="input" value="" id="num_inscri" name="num_inscri" >
+                        </div>
+                    </div>
+                     <!-- End Input Num Inscription -->
+
+                    <!-- Input Inscri date -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="div">
+                            <input type="date" class="input" id="InscriDate" name="InscriDate" value="" >
+                        </div>
+                    </div>
+                    <!-- End Input Inscri date -->
+
+                    <!-- Select Filiere -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <select name="filiere" class="div" id="filiere" required>
+                            <option selected disabled>Select your field of study</option>
+                            <option value="licence">Licence</option>
+                            <option value="ingenierie">Ingenierie</option>
+                            <option value="mastere pro">Mastere Pro</option>
+                            <option value="mastere recherche">Mastere Recherche</option>
+                        </select>
+                    </div>
+                    <!-- End Select Filiere -->
+
+                    <!-- Select Class -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <select name="classe" class="div" id="classe" required>
+                            <option selected disabled>Select your level</option>
+                            <option value="1rt">1rt year</option>
+                            <option value="2nd">2nd year</option>
+                            <option value="3rd">3rd year</option>
+                        </select>
+                    </div>
+                    <!-- End Select Class -->
+
+                    <br>
+                    <!-- Input Group -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="div">
+                            <h5>Group</h5>
+                            <input type="text" class="input" value="" id="group" name="group" >
+                        </div>
+                    </div>
+                     <!-- End Input Group -->
+                </div>
+
+                <div id="teacherFields" style="display: none;">
+                    <!-- Input Birth date -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <div class="div">
+                            <input type="date" class="input" id="birthDateTeacher" name="birthDateTeacher" value="">
+                        </div>
+                    </div>
+                    <!-- End Input Birth date -->
+                    <br>
+                    <!-- Input Speciality -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="div">
+                            <h5>Speciality</h5>
+                            <input type="text" class="input" value="" id="speciality" name="speciality" >
+                        </div>
+                    </div>
+                     <!-- End Input Speciality -->
+
+                    <!-- Input Subjects Taught -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="div">
+                            <h5>Subjects Taught</h5>
+                            <input type="text" class="input" value="" id="Subjects_taught" name="Subjects_taught" >
+                        </div>
+                    </div>
+                     <!-- End Input Subjects Taught -->
+                </div>
+
+                <div id="otherFields" style="display: none;">
+                    <!-- Select Profession -->
+                    <div class="input-div one">
+                        <div class="i">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <select name="profession" class="div" id="profession" required>
+                            <option selected disabled>Select your profession</option>
+                            <option value="etudiant_etrange">Etudiant étrangé</option>
+                            <option value="prof_etrange">Prof étrangé</option>
+                            <option value="diplome">Diplômé</option>
+                            <option value="Others">Autres</option>
+                        </select>
+                    </div>
+
+                    <div id="ForeignstudentFields" style="display: none;">
+                        <br>
+                        <!-- Input Institution -->
+                        <div class="input-div one">
+                            <div class="i">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="div">
+                                <h5>Institution</h5>
+                                <input type="text" class="input" value="" id="institution_student" name="institution_student" >
+                            </div>
+                        </div>
+                        <!-- End Input Institution -->
+                        <!-- Input University -->
+                        <div class="input-div one">
+                            <div class="i">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="div">
+                                <h5>University</h5>
+                                <input type="text" class="input" value="" id="university_student" name="university_student" >
+                            </div>
+                        </div>
+                        <!-- End Input University -->
+                    </div>
+
+                    <div id="ForeignteacherFields" style="display: none;">
+                        <br>
+                        <!-- Input Institution -->
+                        <div class="input-div one">
+                            <div class="i">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="div">
+                                <h5>Institution</h5>
+                                <input type="text" class="input" value="" id="institution_teacher" name="institution_teacher" >
+                            </div>
+                        </div>
+                        <!-- End Input Institution -->
+                        <!-- Input University -->
+                        <div class="input-div one">
+                            <div class="i">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="div">
+                                <h5>University</h5>
+                                <input type="text" class="input" value="" id="university_teacher" name="university_teacher" >
+                            </div>
+                        </div>
+                        <!-- End Input University -->
+                    </div>
+
+                    <div id="DiplomeFields" style="display: none;">
+                        <br>
+                         <!-- Input Diplome -->
+                        <div class="input-div one">
+                            <div class="i">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="div">
+                                <h5>Diploma</h5>
+                                <input type="text" class="input" value="" id="diplome" name="diplome" >
+                            </div>
+                        </div>
+                        <!-- End Input Diplome -->
+                    </div>
+
+                    <div id="autreFields" style="display: none;">
+                        <br>
+                        <!-- Input Job -->
+                        <div class="input-div one">
+                            <div class="i">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <div class="div">
+                                <h5>Job</h5>
+                                <input type="text" class="input" value="" id="job" name="job" >
+                            </div>
+                        </div>
+                        <!-- End Input Job -->
+                    </div>
+                    <!-- End Select Profession -->
+                </div>
+                <!-- End Select Statut -->
+
+                <!-- <a href="login.html">Already member?</a> -->
+                <input type="submit" class="btn" value="Create account">
+
+                <div class="text-center ">
+                    <a class="txt2" href="/signin">
+                        Already member?
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script type="text/javascript" src="{% static 'js/login.js' %}"></script>
+    <script>
+        $(document).ready(function(){
+            // Listen for changes in the select input
+            $('#statut').change(function(){
+                var userType = $(this).val();
+
+                // Hide all fields initially
+                $('#studentFields, #teacherFields, #otherFields').hide();
+
+                // Show the appropriate field based on the selected user type
+                if(userType === 'student') {
+                    $('#studentFields').show();
+                } else if(userType === 'teacher') {
+                    $('#teacherFields').show();
+                } else if(userType === 'Others') {
+                    $('#otherFields').show();  // Changed to "otherFields"
+                }
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function(){
+            // Listen for changes in the select input
+            $('#profession').change(function(){
+                var professionType = $(this).val();
+
+                // Hide all fields initially
+                $('#ForeignstudentFields, #ForeignteacherFields, #DiplomeFields, #autreFields').hide();
+
+                // Show the appropriate field based on the selected user type
+                if(professionType === 'etudiant_etrange') {
+                    $('#ForeignstudentFields').show();
+                } else if(professionType === 'prof_etrange') {
+                    $('#ForeignteacherFields').show();
+                } else if(professionType === 'diplome') {
+                    $('#DiplomeFields').show();
+                } else if(professionType === 'Others') {
+                    $('#autreFields').show();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

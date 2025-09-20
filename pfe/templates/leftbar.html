@@ -1,0 +1,58 @@
+{% load static %}
+<div class="left-bar-container">
+    <a href="/home" class="menu-item user {% if request.path == '/home/' %}active{% endif %}">
+        <i class="fa fa-home"></i>
+        <h4>Home</h4>
+    </a>
+    <a href="#" class="menu-item user">
+        <i class="fa-solid fa-users"></i>
+        <h4>Groups</h4>
+    </a>
+    <a href="/inbox/" class="menu-item user {% if request.path == '/inbox/' %}active{% endif %}">
+        <i class="fa-brands fa-rocketchat"></i>
+        <h4>Chat</h4>
+    </a>
+    <a href="#" class="menu-item user">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h4>Events</h4>
+    </a>
+    <a href="/reels" class="menu-item user">
+        <i class="fa-solid fa-circle-play"></i>
+        <h4>Reels</h4>
+    </a>
+    <hr>
+    <a href="{% url 'edit_profile' %}" class="menu-item user {% if request.path == '/edit_profile/' %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+        <h4>Settings</h4>
+    </a>
+    <a href="" class="menu-item user ">
+        <i class="fa-solid fa-chart-bar"></i>
+        <h4>Dashboard</h4>
+    </a>
+    <a href="/dashboard" class="menu-item user {% if request.path == '/dashboard/' %}active{% endif %}" id="show_archive" style="margin-left: 1rem">
+        <i class="fa-solid fa-chart-pie"></i>
+        <h4>Analysis</h4>
+    </a>
+    <a href="#" class="menu-item user" id="show_archive" style="margin-left: 1rem">
+        <i class="fa-solid fa-box-archive" ></i>
+        <h4>Archive</h4>
+    </a>
+    <div class="archive">
+
+        <a href="/likes" id="like" class="menu-item user {% if request.path == '/likes/' %}active{% endif %}" style="margin-left: 2rem">
+            <i class="fa-solid fa-heart"></i>
+            <h4>Likes</h4>
+        </a>
+
+        <a href="{% url 'comments_on_posts' %}" id="comment" class="menu-item user {% if request.path == '/comments-on-posts/' %}active{% endif %}" style="margin-left: 2rem">
+            <i class="fa-solid fa-comment"></i>
+            <h4>Comment</h4>
+        </a>
+
+        <a href="{% url 'saves' %}" id="save" class="menu-item user {% if request.path == '/saves/' %}active{% endif %}" style="margin-left: 2rem">
+            <i class="fa-solid fa-bookmark"></i>
+            <h4>Saved</h4>
+        </a>
+    </div>
+
+</div>

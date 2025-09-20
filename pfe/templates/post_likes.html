@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <div class="feeds">
+        <div class="feed" >
+            <div style="text-align: center;">
+                <h1 style="color: var(--color-primary);">Users who liked this post:</h1>
+            </div>
+            <div style="margin-top: 1rem;">
+
+                    {% for user in liked_users %}
+
+                            <div style="display: flex; align-items: center; margin-left: 2rem;">
+                                <div style="width: 70px;">
+                                    {% if user.profile.photo_profil %}
+                                        <img src="{{ user.profile.photo_profil.url }}" alt="{{ user.first_name }}'s Profile Photo" style="width: 50px; height: 50px; border-radius: 50%;">
+                                    {% else %}
+                                        <img src="{% static 'default_profile_photo.png' %}" alt="Default Profile Photo" style="width: 50px; height: 50px; border-radius: 50%;">
+                                    {% endif %}
+                                </div>
+                                <div style="font-size: 30px; font-style: italic; margin-left: 10px;color: var(--color-text);">{{ user.first_name }} {{ user.last_name }}</div>
+                            </div>
+                            <br>
+                    {% endfor %}
+                    <img src="{% static 'img/undraw_spread_love_re_v3cl.svg' %}" class="post_like_img" >
+            </div>
+        </div>
+    </div>
+<style>
+    .post_like_img{
+        width: 50%;
+        margin-left: 22rem;
+        margin-top: 4rem;
+    }
+    @media (max-width:1024px){
+         .post_like_img{
+            width: 40%;
+            margin-left: 17rem;
+            margin-top: 4rem;
+        }
+    }
+    @media (max-width:768px){
+         .post_like_img{
+            width: 30%;
+            margin-left: 14rem;
+            margin-top: 4rem;
+        }
+    }
+</style>
+
+{% endblock %}
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

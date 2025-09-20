@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Entry</title>
+    {% for message in messages %}
+            <div class="alert alert-{{message.tags}} alert-dismissable fade show" role="alert">
+                <strong>Message:</strong> {{message}}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close"></button>
+                <span aria-hidden="true">&times;</span>
+            </div>
+    {% endfor %}
+</head>
+<body>
+    <h2>Patient Entry Form</h2>
+    <form method="post" action="{% url 'myapp:process_patient_entry' %}">
+        {% csrf_token %}
+        <label for="patient_name">Patient Name:</label>
+        <input type="text" id="patient_name" name="patient_name" required>
+        <label for="blood_group">Blood Group:</label>
+        <input type="text" id="blood_group" name="blood_group" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <label for="date">Birthday:</label>
+        <input type="date" id="date" name="date" required placeholder="Select Date">
+        <label for="userInput">User Type?</label>
+        <select id="userInput" name="userInput">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="others">Others</option>
+        </select>
+        <div id="studentFields" style="display: none;">
+            <label for="studentLevel">Student Level:</label>
+            <input type="text" id="studentLevel" name="studentLevel">
+        </div>
+
+        <div id="teacherFields" style="display: none;">
+            <label for="teacherExperience">Teacher Experience:</label>
+            <input type="text" id="teacherExperience" name="teacherExperience">
+        </div>
+
+        <div id="otherFields" style="display: none;">
+            <label for="jobField">Job Field:</label>
+            <input type="text" id="jobField" name="jobField">
+        </div>
+        <div class="qr-canvas">
+            <h2>QR code</h2>
+            <div class="loading"></div>
+            <img src="" alt="" class="qr-image">
+        </div>
+        <button type="button" id="generate-qr-code">Generate QR code</button>
+        <button type="submit">Submit</button>
+    </form>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const patientNameInput = document.getElementById('patient_name');
+            const bloodGroupInput = document.getElementById('blood_group');
+            const passwordInput = document.getElementById('password');
+            const generateCodeButton = document.getElementById('generate-qr-code');
+            let qrImage = document.querySelector('.qr-image');
+            const loading = document.querySelector('.loading');
+
+            generateCodeButton.onclick = async () => {
+                qrImage.src = '';
+                const name = patientNameInput.value;
+                const bloodGroup = bloodGroupInput.value;
+                const password = passwordInput.value;
+                const userData = Name: ${name} Blood Group: ${bloodGroup} Password: ${password};
+                const imgSrc = https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${userData};
+
+                loading.style.display = 'block';
+                if(name !== '' || bloodGroup !== '' || password !== ''){
+                    const response = await fetch(imgSrc);
+                    const data = await response.blob();
+                    qrImage.src = URL.createObjectURL(data);
+                    loading.style.display = 'none';
+                } else {
+                    alert('Please enter valid field data!!!');
+                    loading.style.display = 'none';
+                }
+                URL.revokeObjectURL(data);
+            };
+        });
+    </script>
+</body>
+</html>

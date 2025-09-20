@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+
+<div class="dash">
+    <div class="head-title">
+        <div class="left">
+            <h1 style="color: var(--color-primary);">Hi, {{ request.user.first_name }} {{ request.user.last_name }}</h1>
+            <p style="margin-left: 3rem;">This is your profile dashboard</p>
+        </div>
+    </div>
+
+    <ul class="box-info">
+        <li>
+            <i class="fa-solid fa-square-plus" style="background: var(--light-yellow); color: var(--orange);"></i>
+            <span class="text">
+                <h3 >{{ post_count }}</h3>
+                <p >Total Posts</p>
+            </span>
+        </li>
+        <li>
+            <i class="fa-solid fa-comment" style="background: var(--light-orange); color: var(--color-primary);"></i>
+            <span class="text">
+                <h3 >{{total_comment_count}}</h3>
+                <p >Total Comment</p>
+            </span>
+        </li>
+        <li>
+            <i class="fa-solid fa-thumbs-up" style="background: var(--light-blue); color: var(--color-blue);"></i>
+            <span class="text">
+                <h3 >{{total_likes_count}}</h3>
+                <p >Total Likes</p>
+            </span>
+        </li>
+    </ul>
+    <ul class="box-info">
+        <li>
+            <i class="fa-solid fa-users" style="background: var(--light-orange); color: var(--color-primary);"></i>
+            <span class="text" style="text-align: center; margin-left: 3.5rem;">
+                <h3 >{{ follower_count }}</h3>
+                <p >Total Followers</p>
+            </span>
+        </li>
+        <li>
+            <i class="fa-solid fa-users-rectangle" style="background: var(--light-yellow); color: var(--orange);"></i>
+            <span class="text" style="text-align: center; margin-left: 3.5rem;">
+                <h3 >{{ followings_count }}</h3>
+                <p >Total Followings</p>
+            </span>
+        </li>
+
+    </ul>
+
+
+    <div class="table-data">
+        <img src="data:image/png;base64,{{ plot_base64 }}" alt="Sentiment Histogram" style="margin-right: -120px;">
+    </div>
+</div>
+
+{% endblock %}
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

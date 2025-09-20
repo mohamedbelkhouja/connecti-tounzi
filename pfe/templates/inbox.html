@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="wrapper">
+    <div class="container">
+        <!-- Left panel -->
+        <div class="left">
+                <!-- Search form -->
+                <form id="search-form" method="GET">
+                    <div class="search-container">
+                        <input type="text" id="search-input" name="q" placeholder="Search users" />
+                        <button id="search-button" class="btn btn-primary">Search</button>
+                    </div>
+                </form>
+
+                <!-- Search results -->
+                <!-- Search results -->
+                <div id="search-results">
+                    {% for user in users %}
+                        <div class="search-results">
+                            {{ user.username }}
+                        </div>
+                    {% endfor %}
+                </div>
+
+
+                <!-- People list -->
+                <div id="people-list">
+                    <!-- Your existing people list code goes here -->
+                </div>
+            <br><br>
+            <!-- People list -->
+            {% for message in messages %}
+            <a href="{% url 'directs' message.user.username %}" class="list-group-item list-group-item-action border-0 {% if active_direct == message.user.username %}active{% endif %}">
+                <div class="badge bg-success float-right"></div>
+                <div class="d-flex align-items-start pb-2 person {% if active_direct == message.user.username %}active{% endif %}">
+                    <div class="user">
+                        <img src="{{ message.user.profile.photo_profil.url }}" class="rounded-circle mr-1" alt="img" >
+
+                        <div class="flex-grow-1 ml-6">
+                            <b>{{message.user.first_name}} {{message.user.last_name}}</b>
+                            <div class="small"><span class="fas fa-circle chat-online"></span> @{{message.user.username}}</div>
+                            <!-- Add message request option -->
+                            <form action="{% url 'send-directs' %}" method="post">
+                                {% csrf_token %}
+                                <input type="hidden" name="to_user" value="{{ message.user.username }}">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            <hr class="d-block d-lg-none mt-1 mb-0">
+            {% endfor %}
+        </div>
+        <!-- Right panel -->
+        <div class="right">
+            <div class="chat active-chat">
+                <!-- Messages -->
+                {% for direct in directs %}
+                <div class="bubble {% if direct.sender == request.user %}me{% else %}you{% endif %}">
+                    {{ direct.body }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <!-- Message input -->
+        <div class="write">
+            <form method="POST" action="{% url 'send-directs' %}">
+                {% csrf_token %}
+                <div class="input-group">
+                    <input type="hidden" name="to_user" id="" value="{{active_direct}}">
+                    <input name="body" type="text" placeholder="Type your message" class="form-control">
+                    <button class="btn btn-primary" type="submit">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+        @mixin font-bold {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-weight: 600;
+        }
+
+        @mixin font {
+            font-family: 'Source Sans Pro', sans-serif;
+            font-weight: 400;
+        }
+
+        @mixin placeholder {
+            &::-webkit-input-placeholder {
+                @content;
+            }
+
+            &:-moz-placeholder {
+                @content;
+            }
+
+            &::-moz-placeholder {
+                @content;
+            }
+
+            &:-ms-input-placeholder {
+                @content;
+            }
+        }
+
+        *,
+        *:before,
+        *:after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #fff;
+            --black: #000;
+            --bg: #f8f8f8;
+            --grey: #999;
+            --dark: #1a1a1a;
+            --light: #e6e6e6;
+            --wrapper: 1000px;
+            --blue: #00b0ff;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        .wrapper {
+            position: relative;
+            left: 50%;
+            width: var(--wrapper);
+            height: 800px;
+            transform: translate(-50%, 0);
+        }
+
+        .container {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            width: 80%;
+            height: 90%;
+            background-color: var(--color-white);
+            transform: translate(-50%, -50%);
+        }
+
+        .left {
+            float: left;
+            width: 37.6%;
+            height: 100%;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-white);
+        }
+
+.top {
+    position: relative;
+    width: 100%;
+    height: 80px; /* Adjust the height to move the search bar higher */
+    padding: 20px; /* Adjust the padding to center the search bar vertically */
+    background-color: var(--color-white);
+}
+
+        .people {
+            margin-left: -1px;
+            border-right: 1px solid var(--color-border);
+            border-left: 1px solid var(--color-border);
+            width: calc(100% + 2px);
+        }
+
+        .person {
+            position: relative;
+            width: 100%;
+            padding: 12px 10% 16px;
+            cursor: pointer;
+            background-color: var(--color-white);
+        }
+.person:hover,
+.person.active {
+    margin-top: -1px;
+    margin-left: -1px;
+    padding-top: 13px;
+    border: 0;
+    background-color: var(--color-primary);
+    color : white;
+    width: calc(100% + 2px);
+    padding-left: calc(10% + 1px);
+}
+
+.details {
+    padding: 12px 10% 16px;
+}
+
+        img {
+            float: left;
+            width: 40px;
+            height: 40px;
+            margin-right: 12px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .right {
+    position: relative;
+    float: left;
+    width: 62.4%;
+    height: 100%;
+    overflow: hidden; /* Add this line */
+}
+
+.top {
+    position: relative;
+    width: 100%;
+    height: 36px; /* Adjust height as needed */
+    padding: 10px 0; /* Adjust padding as needed */
+    background-color: #f8f8f8; /* Add background color */
+    border-bottom: 1px solid #ddd; /* Add bottom border */
+    box-sizing: border-box; /* Ensure padding and border are included in width */
+}
+
+.top span.name {
+    font-weight: bold; /* Make recipient's name bold */
+    color: #333; /* Adjust color as needed */
+}
+
+.chat {
+    position: relative;
+    display: none;
+    overflow: hidden;
+    padding: 0 35px 92px;
+    border-width: 1px 1px 1px 0;
+    border-style: solid;
+    border-color: #ddd;
+    height: calc(100% - 48px);
+    justify-content: flex-end;
+    flex-direction: column;
+}
+
+.active-chat {
+    display: block;
+    display: flex;
+}
+
+.write {
+  position: absolute;
+  bottom: 0;
+  width: 63%;
+  padding: 10px;
+  background-color: var(--color-white);
+  border-top: 1px solid #ddd;
+    margin-left: 37%;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+}
+
+.input-group input[type="text"] {
+  flex-grow: 1;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+    background-color: var(--color-white);
+}
+
+.input-group button {
+  margin-left: 0.5rem;
+}
+
+
+
+        .active-chat {
+    display: block;
+    display: flex;
+}
+
+        .bubble {
+            font-size: 16px;
+            position: relative;
+            display: inline-block;
+            clear: both;
+            margin-bottom: 8px;
+            padding: 13px 14px;
+            vertical-align: top;
+            border-radius: 5px;
+        }
+
+        .you {
+            float: left;
+            color: var(--color-text);
+            background-color: var(--grey);
+            align-self: flex-start;
+        }
+
+        .me {
+            float: right;
+            color: var(--color-text);
+            background-color: var(--color-primary);
+            align-self: flex-end;
+        }
+
+        .conversation-start {
+            position: relative;
+            width: 100%;
+            margin-bottom: 27px;
+            text-align: center;
+        }
+
+        .conversation-start span {
+            font-size: 14px;
+            display: inline-block;
+            color: var(--color-text);
+        }
+
+        .conversation-start span:before,
+        .conversation-start span:after {
+            position: absolute;
+            top: 10px;
+            display: inline-block;
+            width: 30%;
+            height: 1px;
+            content: '';
+            background-color: var(--color-white);
+        }
+
+        .conversation-start span:before {
+            left: 0;
+        }
+
+        .conversation-start span:after {
+            right: 0;
+        }
+
+
+    .chat-message-left { margin-right: auto; }
+
+        .chat-message-right {
+            flex-direction: row-reverse;
+            margin-left: auto;
+        }
+
+        .py-3 { padding-top: 1rem !important; padding-bottom: 1rem !important; }
+
+        .px-4 { padding-right: 1.5rem !important; padding-left: 1.5rem !important; }
+
+        .flex-grow-0 { flex-grow: 0 !important; }
+
+
+        .search-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.search-container input[type="text"] {
+    flex-grow: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.25rem;
+    font-size: 1rem;
+    background-color: var(--color-white);
+}
+
+.search-container button {
+  margin-left: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: #fff;
+  border: none;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#search-results {
+  margin-top: 1rem;
+}
+
+#search-results .user {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+#search-results .user a {
+  color: #007bff;
+  text-decoration: none;
+}
+</style>
+
+{% endblock %}
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

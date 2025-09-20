@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="feeds-bar">
+    <div class="container">
+        <div class="post-form">
+            <form action="{% url 'editcour' cour.id %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                        <div class="user post-form-top">
+                            <img src="{{ cour.teacher.profile.photo_profil.url }}" alt="">
+                            <input type="text" name="text_cour" id="text1" value="{{cour.text_cour}}">
+                            <button type="submit" class="btn btn-primary">Update</button>
+                        </div>
+                        <div class="post-categories">
+                            <label for="filee">
+                                <input type="file" name="filee" id="filee" accept=".pdf,.doc,.docx">
+                                <span><i style="margin-right: .5rem" class="fa-solid fa-file"></i>File</span>
+                                <div id="fileeList">
+                                    <p>{{cour.file_cour.name}}</p>
+                                </div>
+                            </label>
+                            <select name="filiere_selection">
+                                <option disabled>--select field--</option>
+                                {% for student in students %}
+                                    <option value="{{ student.filiere }}" {% if student.filiere == cour.filiere %}selected{% endif %}>{{ student.filiere }}</option>
+                                {% endfor %}
+                            </select>
+                            <select name="class_selection">
+                                <option disabled>--select level--</option>
+                                {% for student in students %}
+                                    <option value="{{ student.classe }}" {% if student.classe == cour.classe %}selected{% endif %}>{{ student.classe }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <script src="https://kit.fontawesome.com/a81368914c.js"></script>
+    <!-- mycss -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+<!--    {% for message in messages %}-->
+<!--        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">-->
+<!--            <strong>Message:</strong> {{ message }}-->
+<!--            <button type="button" class="close" data-dismiss="alert" aria-label="Close">-->
+<!--                <span aria-hidden="true">&times;</span>-->
+<!--            </button>-->
+<!--        </div>-->
+<!--    {% endfor %}-->
+    <div class="logo">
+        <img src="{% static 'img/connecty_logo.svg' %}" alt="">
+    </div>
+    <img src="{% static 'img/wavee.svg' %}" class="wave" alt="">
+    <div class="container">
+        <div class="img">
+            <img src="{% static 'img/confirmed-bro.svg' %}" alt="">
+        </div>
+        <!-- Login Content -->
+        <center>
+            <h2 class="title" style="margin-right: 3.5rem">Link expired you already access the link if you want to access your account please login in our platform. <br>Thank you😉</h2>
+        </center>
+    </div>
+ </body>
+</html>
+
+

@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+    <div class="feeds">
+        <div class="feed">
+                <h1 style="color: var(--color-primary)">Update Profil</h1>
+                <form method="post" enctype="multipart/form-data" id="editProfileForm">
+                {% csrf_token %}
+                    <!-- Basic Profile Fields -->
+                    <table>
+                        <tr>
+                            <td>
+                                <label for="photo_profil"></label><br>
+                                <img src="{{ profile.photo_profil.url }}" style="height: 250px; width: 250px; border-radius: 10px;" alt="Current Profile Picture"><br>
+                                <p>{{ profile.user.email }}</p>
+                                <br>
+                                <input type="file" id="photo_profil" name="photo_profil" accept="image/jpeg,image/png,image/webp,image/gif"><br>
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>
+                                <label for="first_name">First Name:</label><br>
+                                <input type="text" id="first_name" name="first_name" value="{{ profile.user.first_name }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                <br>
+                                <label for="last_name">Last Name:</label><br>
+                                <input type="text" id="last_name" name="last_name" value="{{ profile.user.last_name }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                <input type="hidden" id="statut" name="statut" value="{{ profile.statut }}">
+                                <br>
+                                <!-- Additional Fields for Students -->
+                                {% if profile.statut == 'student' %}
+                                <label for="date_birth">Date of Birth:</label><br>
+                                <input type="date" id="date_birth" name="date_birth" value="{{ profile.student.date_birth|date:'Y-m-d' }}" style="background: transparent; margin-left: 1rem; color: var(--color-text)"><br>
+                                <br>
+
+                                <label for="registration_num">Registration Number:</label><br>
+                                <input type="text" id="registration_num" name="registration_num" value="{{ profile.student.registration_num }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                <br>
+
+                                <label for="date_inscri">Date of Inscription:</label><br>
+                                <input type="date" id="date_inscri" name="date_inscri" value="{{ profile.student.date_inscri|date:'Y-m-d' }}" style="background: transparent; margin-left: 1rem; color: var(--color-text)"><br>
+                                <br>
+
+                                <label for="filiere">Field of Study:</label><br>
+                                <input type="text" id="filiere" name="filiere" value="{{ profile.student.filiere }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                <br>
+
+                                <label for="classe">Class:</label><br>
+                                <input type="text" id="classe" name="classe" value="{{ profile.student.classe }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                <br>
+
+                                <label for="group">Group:</label><br>
+                                <input type="text" id="group" name="group" value="{{ profile.student.group }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                {% endif %}
+                                <br>
+                                <!-- Additional Fields for Teachers -->
+                                {% if profile.statut == 'teacher' %}
+                                <label for="date_birth">Date of Birth:</label><br>
+                                <input type="date" id="date_birth1" name="date_birth" value="{{ profile.teacher.date_birth|date:'Y-m-d' }}" style="background: transparent; margin-left: 1rem; color: var(--color-text)"><br>
+                                <br>
+
+                                <label for="speciality">Speciality:</label><br>
+                                <input type="text" id="speciality" name="speciality" value="{{ profile.teacher.speciality }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                <br>
+
+                                <label for="subjects_taught">Subjects Taught:</label><br>
+                                <input type="text" id="subjects_taught" name="subjects_taught" value="{{ profile.teacher.subjects_taught }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                {% endif %}
+
+
+                                <!-- Additional Fields for Others -->
+                                {% if profile.statut == 'Others' %}
+                                    {% if profile.other.profession == 'diplome' %}
+                                    <label for="diploma">Diploma:</label><br>
+                                    <input type="text" id="diploma" name="diploma" value="{{ profile.other.diploma }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                     {%endif%}
+                                    <br>
+                                     {% if profile.other.profession == 'prof_etrange' %}
+                                    <label for="Institution">Institution:</label><br>
+                                    <input type="text" id="Institution" name="Institution" value="{{ profile.other.institution_teacher }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                    <br>
+                                    <label for="University">University:</label><br>
+                                    <input type="text" id="University" name="University" value="{{ profile.other.university_teacher }}"><br>
+                                    {%endif%}
+                                    <br>
+                                    {% if profile.other.profession == 'etudiant_etrange' %}
+                                    <label for="Institution_etudiant">Institution (Student):</label><br>
+                                    <input type="text" id="Institution_etudiant" name="Institution_etudiant" value="{{ profile.other.institution_student }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                    <br>
+
+                                    <label for="University_etudiant">University (Student):</label><br>
+                                    <input type="text" id="University_etudiant" name="University_etudiant" value="{{ profile.other.university_student }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                    {%endif%}
+                                    <br>
+                                    {% if profile.other.profession == 'Others' %}
+                                    <label for="job">Job:</label><br>
+                                    <input type="text" id="job" name="job" value="{{ profile.other.job }}" style="margin-left: 1rem; padding: 5px 0; border-bottom: 2px solid var(--color-text); width: 100%; background: transparent; color: var(--color-text);"><br>
+                                    {%endif%}
+
+                                {% endif %}
+                                <input type="submit" value="Update" style="margin-top: 1rem; background-color: var(--color-primary); color: white; cursor: pointer; padding: 7px 15px; border: none; border-radius: 5px; ">
+                            </td>
+                        </tr>
+
+
+                    </table>
+                </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block popupprofile %}
+        <div>
+            <div class="popup-box profile-popup-box">
+                <h1>{{ request.user.first_name }} {{ request.user.last_name }}</h1>
+                <p>{{ request.user.username }}</p>
+                <br><br><br><br>
+                <a href="{% url 'profile' request.user.username %}" class="btn btn-primary">See your profile</a>
+                <br>
+                <a href="/signout" class="btn btn-primary">Log Out</a>
+            </div>
+            <span class="close" id="close"><i class="fa fa-close"></i></span>
+        </div>
+{% endblock %}
