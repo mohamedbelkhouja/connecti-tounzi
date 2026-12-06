@@ -2,6 +2,8 @@
 
 A Django-based academic social networking and learning platform built as a **PFE (Projet de Fin d'Études)** to connect **Students**, **Teachers**, and **Other** community members in one place.
 
+**Live App:** https://connecti-tounzi-production.up.railway.app
+
 ---
 
 ## Features
@@ -105,6 +107,8 @@ connecti-tounzi/
 ---
 
 ## Deployment (Railway)
+
+Live deployment: https://connecti-tounzi-production.up.railway.app
 
 This repository includes a `Procfile`, `.python-version`, `requirements.txt`, and WhiteNoise static file configuration for one-command deployment on Railway:
 
